@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Mississippi Handyman</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --gray: #888;
+    --light-gray: #e8e8e3;
+    --accent: #c8a44a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: var(--black);
+    border-bottom: 1px solid #222;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px;
+  }
+  .hero-text {
+    padding: 5rem 3rem 5rem 4rem;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--accent); font-style: normal; display: block; }
+  .hero-sub {
+    font-size: 1rem;
+    color: #888;
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 2.5rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.25rem;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn:hover { background: #d9b55e; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #444;
+    color: var(--white);
+    margin-left: 1rem;
+  }
+  .btn-outline:hover { border-color: var(--white); background: transparent; }
+
+  .hero-image {
+    height: 100vh;
+    background: #111;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-image-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0d0d0d 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; color: #333;
+  }
+  .hero-image-placeholder svg { width: 80px; height: 80px; opacity: 0.3; }
+  .hero-image-placeholder p { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; }
+  .hero-stat-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex;
+    border-top: 1px solid #222;
+  }
+  .hero-stat {
+    flex: 1; padding: 1.5rem;
+    border-right: 1px solid #222;
+    text-align: center;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+
+  /* SERVICES STRIP */
+  .services-strip {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem;
+  }
+  .services-strip .section-title { color: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    margin-top: 3rem;
+    border: 1px solid #222;
+  }
+  .service-card {
+    background: #111;
+    padding: 2.5rem 2rem;
+    border: 1px solid #1e1e1e;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: #161616; }
+  .service-icon {
+    width: 48px; height: 48px;
+    border: 1px solid #333;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-size: 1.4rem;
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.88rem; color: #777; line-height: 1.65; }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 4rem;
+    background: var(--white);
+  }
+  .about-img-block {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--light-gray);
+    display: flex; align-items: center; justify-content: center;
+    color: #bbb; flex-direction: column; gap: 0.5rem;
+  }
+  .about-img-main svg { opacity: 0.3; }
+  .about-img-main p { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem; right: -1.5rem;
+    background: var(--black);
+    color: var(--white);
+    padding: 1.5rem;
+    width: 140px; height: 140px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .about-badge-text { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: #999; margin-top: 0.3rem; }
+  .about-text p { font-size: 0.95rem; color: #555; line-height: 1.8; margin-bottom: 1.25rem; }
+  .about-list { list-style: none; margin: 1.5rem 0 2rem; }
+  .about-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--light-gray);
+    font-size: 0.88rem;
+    color: #444;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .about-list li::before { content: '✓'; color: var(--accent); font-weight: 500; }
+
+  /* GALLERY */
+  #gallery { background: #f0f0eb; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 0.75rem;
+    margin-top: 3rem;
+  }
+  .gallery-item {
+    background: #ddd;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    color: #bbb; flex-direction: column; gap: 0.5rem;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1; aspect-ratio: auto; min-height: 300px; }
+  .gallery-item:nth-child(4) { grid-column: 2 / 4; grid-row: 2; aspect-ratio: auto; min-height: 240px; }
+  .gallery-item svg { opacity: 0.25; }
+  .gallery-item p { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* REVIEWS */
+  #reviews { background: var(--black); color: var(--white); }
+  #reviews .section-title { color: var(--white); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    border: 1px solid #222;
+    padding: 2rem;
+    background: #0f0f0f;
+  }
+  .review-stars { color: var(--accent); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+  .review-text { font-size: 0.9rem; color: #aaa; line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 0.75rem; }
+  .review-avatar {
+    width: 38px; height: 38px;
+    background: #222;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .review-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+  .review-location { font-size: 0.72rem; color: #555; letter-spacing: 0.06em; }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--accent);
+    padding: 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem;
+  }
+  .contact-strip h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--black);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .contact-strip p { color: #5a4a1a; font-size: 0.9rem; margin-top: 0.5rem; }
+  .contact-btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .contact-btn:hover { background: #1a1a1a; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid #1a1a1a;
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: #555;
+    font-size: 0.78rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: #444;
+  }
+  .footer-logo span { color: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #home { grid-template-columns: 1fr; }
+    .hero-image { display: none; }
+    .hero-text { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+    .about-badge { right: 0; bottom: -1rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: auto; grid-row: auto; min-height: auto; aspect-ratio: 1; }
+    .contact-strip { flex-direction: column; text-align: center; padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    .services-strip { padding: 4rem 1.5rem; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.6s ease forwards; }
+  .hero-title { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">North <span>Mississippi</span> Handyman</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text">
+    <div class="hero-tag">North Mississippi's Trusted Craftsmen</div>
+    <h1 class="hero-title">Quality Work.<br><em>Every Time.</em></h1>
+    <p class="hero-sub">From carpentry and woodwork to general home repairs, we handle the jobs that matter — done right, on time, and built to last.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Get a Free Quote</a>
+      <a href="#gallery" class="btn btn-outline">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-placeholder">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 56V28L32 8l24 20v28H40V40H24v16H8z" stroke="#888" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <p>Add your hero photo here</p>
+    </div>
+    <div class="hero-stat-bar">
+      <div class="hero-stat">
+        <span class="hero-stat-num">10+</span>
+        <span class="hero-stat-label">Years Experience</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">500+</span>
+        <span class="hero-stat-label">Jobs Completed</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">5★</span>
+        <span class="hero-stat-label">Avg. Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-strip">
+  <div class="section-tag">What We Do</div>
+  <div class="section-title">Our Services</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔨</div>
+      <div class="service-name">Carpentry & Woodwork</div>
+      <p class="service-desc">Custom woodwork, furniture repair, deck building, trim and molding installation — crafted with care and precision.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">General Home Repairs</div>
+      <p class="service-desc">Drywall patching, door and window fixes, fixture installation, and all the little jobs that pile up around the house.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Maintenance & Upkeep</div>
+      <p class="service-desc">Seasonal maintenance, gutter cleaning, caulking, weatherproofing — keeping your home in top shape year-round.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Minor Plumbing</div>
+      <p class="service-desc">Leaky faucets, running toilets, drain clogs, fixture replacements, and other small plumbing jobs handled quickly and affordably.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Minor Electrical</div>
+      <p class="service-desc">Outlet and switch replacements, light fixture installs, ceiling fan mounting, and other minor electrical work done safely.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-name">Custom Projects</div>
+      <p class="service-desc">Got something specific in mind? We take on custom builds, renovations, and one-of-a-kind requests. Just ask.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-block">
+    <div class="about-img-main">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="20" r="10" stroke="#888" stroke-width="2"/>
+        <path d="M12 56c0-11 9-20 20-20s20 9 20 20" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>Add your photo here</p>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">10+</div>
+      <div class="about-badge-text">Years Serving North MS</div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">Hardworking. Honest. Local.</h2>
+    <p>North Mississippi Handyman was built on a simple belief: every homeowner deserves quality work at a fair price. We're locally owned and operated, serving the communities we call home.</p>
+    <p>Whether it's a small repair or a bigger project, we show up on time, communicate clearly, and take pride in every job we finish.</p>
+    <ul class="about-list">
+      <li>Licensed & insured</li>
+      <li>Free estimates — no obligation</li>
+      <li>Locally owned and operated</li>
+      <li>We clean up after every job</li>
+      <li>Satisfaction guaranteed</li>
+    </ul>
+    <a href="tel:+16625550100" class="btn">Call Us Today</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-tag">Our Work</div>
+  <h2 class="section-title">Project Gallery</h2>
+  <p style="color:#777; font-size:0.9rem; margin-top:0.5rem;">Replace these placeholders with photos of your completed projects.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background:#d5d5d0;">
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Featured project</p>
+      <div class="gallery-overlay">Deck Build — Tupelo</div>
+    </div>
+    <div class="gallery-item" style="background:#c8c8c3;">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Project photo</p>
+      <div class="gallery-overlay">Cabinet Repair</div>
+    </div>
+    <div class="gallery-item" style="background:#e0dfd9;">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Project photo</p>
+      <div class="gallery-overlay">Trim Work</div>
+    </div>
+    <div class="gallery-item" style="background:#d0cfca;">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Project photo</p>
+      <div class="gallery-overlay">Door Install</div>
+    </div>
+    <div class="gallery-item" style="background:#bbbab5;">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Project photo</p>
+      <div class="gallery-overlay">Custom Shelving</div>
+    </div>
+    <div class="gallery-item" style="background:#c5c4bf;">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#999" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#999" stroke-width="2"/><path d="M8 44l14-12 10 10 8-8 16 14" stroke="#999" stroke-width="2" stroke-linejoin="round"/></svg>
+      <p>Project photo</p>
+      <div class="gallery-overlay">Porch Repair</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-tag">What Neighbors Say</div>
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great work and very professional. Fixed our deck in one day and it looks brand new. Will definitely be calling again."</p>
+      <div class="review-author">
+        <div class="review-avatar">JT</div>
+        <div>
+          <div class="review-name">James T.</div>
+          <div class="review-location">Tupelo, MS</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Honest pricing, showed up on time, and cleaned everything up before leaving. That's rare to find these days. Highly recommend."</p>
+      <div class="review-author">
+        <div class="review-avatar">SR</div>
+        <div>
+          <div class="review-name">Sandra R.</div>
+          <div class="review-location">Corinth, MS</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Fixed a bunch of small things around the house I'd been putting off for months. Fast, affordable, and quality work. 10/10."</p>
+      <div class="review-author">
+        <div class="review-avatar">MK</div>
+        <div>
+          <div class="review-name">Mike K.</div>
+          <div class="review-location">Booneville, MS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background: var(--white); padding: 6rem 4rem;">
+  <div class="section-tag">Tips & Advice</div>
+  <h2 class="section-title">From the Blog</h2>
+  <p style="color:#777; font-size:0.9rem; margin-top:0.5rem; margin-bottom:3rem;">Home repair tips, how-tos, and advice from North Mississippi's trusted handyman.</p>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Home Repairs · 5 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">5 Home Repairs You Shouldn't Ignore in North Mississippi</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">Mississippi's heat and humidity are tough on homes. Here are the five most common repairs local homeowners put off — and why catching them early saves you money.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">June 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Plumbing · 4 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">How to Tell If a Leaky Faucet Needs a Handyman (Or a Plumber)</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">Not every drip needs a licensed plumber. Learn how to spot the difference between a minor fix and a bigger problem — and when to call North Mississippi Handyman.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">May 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Carpentry · 6 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">The Best Wood Choices for Outdoor Projects in Mississippi's Climate</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">High humidity and hot summers mean not every wood holds up outdoors. We break down the best options for decks, fences, and outdoor builds in North MS.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">April 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Electrical · 4 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">Signs Your Home's Outlets Are Outdated (And What To Do About It)</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">Two-prong outlets, flickering lights, and tripped breakers are more than just annoyances. Here's what those warning signs mean for Tupelo-area homeowners.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">March 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Home Maintenance · 5 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">Your Spring Home Maintenance Checklist for North Mississippi</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">Spring is the best time to catch winter damage before it gets worse. Here's a simple checklist every North Mississippi homeowner should run through each year.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">February 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="border:1px solid var(--light-gray); background:var(--white);">
+      <div style="background:#e8e8e3; height:180px; display:flex; align-items:center; justify-content:center; color:#bbb; flex-direction:column; gap:0.5rem;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="2" stroke="#bbb" stroke-width="2"/><circle cx="22" cy="28" r="5" stroke="#bbb" stroke-width="2"/></svg>
+        <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;">Add blog image</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div style="font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem;">Carpentry · 5 min read</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin-bottom:0.75rem; line-height:1.1;">How Much Does a Handyman Cost in Tupelo, MS? (2025 Guide)</h3>
+        <p style="font-size:0.875rem; color:#666; line-height:1.7; margin-bottom:1.25rem;">Wondering what to expect when hiring a handyman in North Mississippi? We break down typical costs by job type so you know what's fair before you call.</p>
+        <div style="border-top:1px solid var(--light-gray); padding-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.75rem; color:#999;">January 2025</span>
+          <a href="#contact" style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; font-weight:500;">Read More →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div id="contact" class="contact-strip">
+  <div>
+    <h2>Ready to Get Started?</h2>
+    <p>Call or text for a free estimate — no obligation.</p>
+  </div>
+  <a href="tel:+16625550100" class="contact-btn">📞 (662) 555-0100</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">North <span>Mississippi</span> Handyman</div>
+  <div>© 2025 North Mississippi Handyman. All rights reserved.</div>
+  <div>Serving North Mississippi</div>
+</footer>
+
+</body>
+</html>
